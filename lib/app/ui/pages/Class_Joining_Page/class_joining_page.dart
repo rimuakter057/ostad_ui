@@ -21,104 +21,22 @@ class ClassJoiningPage extends StatelessWidget {
       appBar: AppBar(
         surfaceTintColor: Colors.white,
         backgroundColor: Colors.white,
-        leading: IconButton(
-            onPressed: () {
-              Get.bottomSheet(Container(
-                height: Get.height * .37,
-                width: Get.width,
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(10),
-                      topRight: Radius.circular(10)),
-                  color: AppColors.whiteColor,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Card(
-                        elevation: 5,
-                        shadowColor: Colors.black,
-                        child: ListTile(
-                          leading: Container(
-                            height: height * .05,
-                            width: width * .1,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: AppColors.orangeShadeColor,
-                            ),
-                            child: const Center(
-                                child: Icon(
-                              Icons.account_circle_outlined,
-                              color: Colors.black,
-                            )),
-                          ),
-                          title: Text(
-                            "Rimu Akter",
-                            style: medium,
-                          ),
-                          subtitle: Text(
-                            "880177**3205*",
-                            style: small?.copyWith(
-                                color: AppColors.blackColor.withOpacity(.5)),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        margin: EdgeInsets.only(top: 3,bottom: 3),
-                        height: height * .15,
-                        width: width,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            color: AppColors.blackColor.withOpacity(.1)),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 15.0, vertical: 10),
-                          child: Column(
-                            children: [
-                              BottomContainer(
-                                  height: height, width: width, medium: medium),
-                              BottomContainer(
-                                height: height,
-                                width: width,
-                                medium: medium,
-                                text: "Go to Class Joining",
-                                icon: Icons.video_call_outlined,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                        ButtonWidget(medium:medium,
-                        text: "PROFILE",
-                          textColor: Colors.black,
-                          height: height * .04,
-                          width: width*.4,
-                          backgroundColor: AppColors.blackColor.withOpacity(.1),
-                        ),
-                        ButtonWidget(medium:medium,
-                          text: "LOGOUT",
-                          textColor: Colors.black,
-                          height: height * .04,
-                          width: width*.4,
-                          backgroundColor: AppColors.blackColor.withOpacity(.1),
-                        ),
-                      ],)
-                    ],
-                  ),
-                ),
-              ));
-            },
-            style: IconButton.styleFrom(
-                backgroundColor: AppColors.orangeShadeColor),
-            icon: const Icon(
-              Icons.account_circle_outlined,
-              color: Colors.black,
-            )),
+           leading:Padding(
+             padding: const EdgeInsets.symmetric(horizontal: 8.0),
+             child: Container(
+               height: 20,
+               width: 20,
+               decoration:  BoxDecoration(
+                 shape: BoxShape.circle,
+                 image: const DecorationImage(image: AssetImage("assets/images/profile_man_image.png",
+
+                 ),
+                 fit: BoxFit.contain
+                 ),
+                 border: Border.all(width: 1,color: Colors.grey)
+               ),
+             ),
+           ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -127,7 +45,7 @@ class ClassJoiningPage extends StatelessWidget {
               style: small?.copyWith(color: Colors.black45),
             ),
             Text(
-              "Rimu Akter",
+              "Rimi Abx",
               style: small?.copyWith(color: Colors.black),
             ),
           ],
@@ -163,38 +81,41 @@ class ClassJoiningPage extends StatelessWidget {
           SizedBox(
             width: width * .03,
           ),
-          Container(
-              height: height * .04,
-              width: width * .12,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                color: Colors.black.withOpacity(.1),
-              ),
-              child: Stack(
-                children: [
-                  Positioned(
-                    bottom: 2,
-                    right: 8,
-                    child: Icon(
-                      Icons.notification_important_outlined,
-                    ),
-                  ),
-                  Positioned(
-                    right: 1,
-                    child: Container(
-                      height: height * .02,
-                      width: width * .05,
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle, color: AppColors.orangeColor),
-                      child: Text(
-                        textAlign: TextAlign.center,
-                        "5",
-                        style: TextStyle(color: Colors.white, fontSize: 10),
+          Padding(
+            padding: const EdgeInsets.only(right: 8.0),
+            child: Container(
+                height: height * .04,
+                width: width * .12,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(20),
+                  color: Colors.black.withOpacity(.1),
+                ),
+                child: Stack(
+                  children: [
+                    const Positioned(
+                      bottom: 2,
+                      right: 8,
+                      child: Icon(
+                        Icons.notification_important_outlined,
                       ),
                     ),
-                  ),
-                ],
-              )),
+                    Positioned(
+                      right: 1,
+                      child: Container(
+                        height: height * .02,
+                        width: width * .05,
+                        decoration: const BoxDecoration(
+                            shape: BoxShape.circle, color: AppColors.orangeColor),
+                        child: const Text(
+                          textAlign: TextAlign.center,
+                          "5",
+                          style: TextStyle(color: Colors.white, fontSize: 10),
+                        ),
+                      ),
+                    ),
+                  ],
+                )),
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -211,10 +132,10 @@ class ClassJoiningPage extends StatelessWidget {
                       Text(
                         "App Development",
                         style: GoogleFonts.roboto(
-                          textStyle: TextStyle(
-                            fontSize: Get.height * .033,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.blackColor.withOpacity(.7),
+                          textStyle: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.blackColor,
                           ),
                         ),
                       ),
@@ -239,10 +160,10 @@ class ClassJoiningPage extends StatelessWidget {
                   Text(
                     "Class Schedule of Module 8",
                     style: GoogleFonts.poppins(
-                      textStyle: TextStyle(
-                        fontSize: Get.height * .022,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.blackColor.withOpacity(.6),
+                      textStyle: const TextStyle(
+                        fontSize:14,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.grey,
                       ),
                     ),
                   ),
@@ -259,7 +180,7 @@ class ClassJoiningPage extends StatelessWidget {
                         small: small,
                         text: "BATCH-8",
                         textColor: AppColors.blackColor,
-                        backgroundColor: AppColors.greenShadeColor,
+                        backgroundColor: AppColors.shedOfPrimary,
                       ),
                     ],
                   ),

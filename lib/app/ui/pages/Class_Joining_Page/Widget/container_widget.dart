@@ -26,8 +26,8 @@ class ContainerWidget extends StatelessWidget {
       width:width?? Get.width * .25,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(5),
-          color:backgroundColor??AppColors.greenColor,
-          border: Border.all(color:borderColor?? AppColors.greenColor)),
+          color:backgroundColor??AppColors.primary,
+          border: Border.all(color:borderColor?? AppColors.primary)),
       child: Center(
           child: Text(
             textAlign: TextAlign.center,
